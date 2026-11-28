@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1b4b, #4338ca 50%, #7c3aed);
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        header { text-align: center; margin-bottom: 40px; }
+        header h1 { font-size: 2.4rem; margin-bottom: 8px; }
+        header p { opacity: .75; }
+
+        .grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            padding: 32px 20px;
+            text-align: center;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
+        }
+
+        .icon { font-size: 3.2rem; margin-bottom: 14px; }
+        .card h2 { font-size: 1.3rem; margin-bottom: 20px; }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 50px;
+            background: #fff;
+            color: #4338ca;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .2s, color .2s;
+        }
+
+        .btn:hover { background: #fbbf24; color: #1e1b4b; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎵 Music ga xush kelibsiz!</h1>
+    <p>Kerakli bo'limni tanlang</p>
+</header>
+
+<div class="grid">
+    <div class="card">
+        <div class="icon">🎧</div>
+        <h2>Audio</h2>
+        <a class="btn" href="{% url 'audio' %}">Audiolarni ko'rish</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🎬</div>
+        <h2>Video</h2>
+        <a class="btn" href="{% url 'video' %}">Videolarni ko'rish</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">📁</div>
+        <h2>File</h2>
+        <a class="btn" href="{% url 'file' %}">Fayllarni ko'rish</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🖼️</div>
+        <h2>Photo</h2>
+        <a class="btn" href="{% url 'photo' %}">Photoni ko'rish</a>
+    </div>
+</div>
+
+</body>
+</html>

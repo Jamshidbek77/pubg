@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1b4b, #4338ca 50%, #7c3aed);
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        header { text-align: center; margin-bottom: 40px; }
+        header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+        header p { opacity: .75; }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #fff;
+            text-decoration: none;
+            opacity: .8;
+        }
+        .back:hover { opacity: 1; }
+
+        .audio-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .audio-card {
+            background: rgba(255, 255, 255, .12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 20px;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .audio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
+        }
+
+        .audio-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+        }
+
+        audio { width: 100%; }
+
+        .empty {
+            text-align: center;
+            opacity: .8;
+            margin: 30px 0;
+        }
+
+        .btn {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            background: #fff;
+            color: #4338ca;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+
+        .btn:hover { background: #fbbf24; color: #1e1b4b; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎧 Barcha audiolar ro'yxati</h1>
+    <p>Tinglash uchun tanlang</p>
+</header>
+
+<div class="audio-list">
+
+    {% for i in audios %}
+        <div class="audio-card">
+            <h2>🎵 {{ i.title }}</h2>
+
+            {% if i.audio %}
+                <audio controls preload="metadata">
+                    <source src="{{ i.audio.url }}" type="audio/mpeg">
+                </audio>
+            {% else %}
+                <p>Qo'shiq yuklanmagan!</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p class="empty">Hozircha audio mavjud emas.</p>
+    {% endfor %}
+
+    <form action="{% url 'create_audio' %}">
+        <button class="btn" type="submit">+ New post</button>
+    </form>
+
+</div>
+
+</body>
+</html>
