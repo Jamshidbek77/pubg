@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File Detail</title>
+{% include 'style.html' %}
+</head>
+<body class="detail">
+<div class="dcard">
+  <h1>📄 File Detail</h1>
+  <div class="inner">
+    <div class="big">📄</div>
+    <h2>{{ file.title }}</h2>
+    {% if file.file %}<a class="btn btn-info" href="{{ file.file.url }}" download>⬇ Yuklab olish</a>{% endif %}
+  </div>
+  <div class="actions">
+    <a class="btn btn-gray" href="{% url 'file' %}">← Orqaga</a>
+    <form method="post" action="{% url 'delete_file' file.pk %}" onsubmit="return confirm('Faylni o\'chirmoqchimisiz?')">
+      {% csrf_token %}
+      <button class="btn btn-red" type="submit">🗑 Delete</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

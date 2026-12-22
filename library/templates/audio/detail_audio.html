@@ -1,0 +1,127 @@
+
+{% extends "base.html" %}
+
+{% block title %}Audio Detail{% endblock %}
+
+{% block content %}
+
+<style>
+.detail-container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 35px #0008;
+}
+
+.detail-container h1 {
+    color: #e1306c;
+    margin-bottom: 25px;
+}
+
+.audio-box {
+    background: #222;
+    padding: 35px 20px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.audio-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.audio-title {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+audio {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.detail-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.detail-buttons a,
+.detail-buttons button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.back-btn {
+    background: #444;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.detail-buttons a:hover,
+.detail-buttons button:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 600px) {
+    .detail-container {
+        margin: 15px;
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="detail-container">
+
+    <h1>🎵 Audio Detail</h1>
+
+    <div class="audio-box">
+
+        <div class="audio-icon">🎧</div>
+
+        <h2 class="audio-title">{{ audio.title }}</h2>
+
+        {% if audio.audio %}
+            <audio controls>
+                <source src="{{ audio.audio.url }}">
+                Brauzeringiz audioni qo'llab-quvvatlamaydi.
+            </audio>
+        {% else %}
+            <p>Audio mavjud emas!</p>
+        {% endif %}
+
+    </div>
+
+    <div class="detail-buttons">
+
+        <a href="{% url 'audio' %}" class="back-btn">
+            ← Orqaga
+        </a>
+
+        <form method="POST" action="{% url 'delete_audio' audio.pk %}">
+            {% csrf_token %}
+            <button class="delete-btn"
+                onclick="return confirm('Audioni o‘chirmoqchimisiz?')">
+                🗑 Delete
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

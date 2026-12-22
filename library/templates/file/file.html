@@ -1,122 +1,26 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Files</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #1e1b4b, #4338ca 50%, #7c3aed);
-            color: #fff;
-            padding: 40px 20px;
-        }
-
-        header { text-align: center; margin-bottom: 40px; }
-        header h1 { font-size: 2.2rem; margin-bottom: 8px; }
-        header p { opacity: .75; }
-
-        .file-list {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .file-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            background: rgba(255, 255, 255, .12);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, .2);
-            border-radius: 20px;
-            padding: 20px 24px;
-            margin-bottom: 20px;
-            transition: transform .25s, box-shadow .25s;
-        }
-
-        .file-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
-        }
-
-        .file-card h3 {
-            font-size: 1.15rem;
-            word-break: break-word;
-        }
-
-        .download {
-            flex-shrink: 0;
-            padding: 9px 20px;
-            border-radius: 50px;
-            background: #fff;
-            color: #4338ca;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background .2s, color .2s;
-        }
-
-        .download:hover { background: #fbbf24; color: #1e1b4b; }
-
-        .empty {
-            text-align: center;
-            opacity: .8;
-            margin: 30px 0;
-        }
-
-        .btn {
-            display: block;
-            width: fit-content;
-            margin: 30px auto 0;
-            padding: 12px 28px;
-            border: none;
-            border-radius: 50px;
-            background: #fff;
-            color: #4338ca;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background .2s, color .2s;
-        }
-
-        .btn:hover { background: #fbbf24; color: #1e1b4b; }
-
-        @media (max-width: 480px) {
-            .file-card { flex-direction: column; align-items: flex-start; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barcha fayl</title>
+{% include 'style.html' %}
 </head>
-<body>
-
-<header>
-    <h1>📁 Barcha fayllar ro'yxati</h1>
-    <p>Kerakli faylni yuklab oling</p>
-</header>
-
-<div class="file-list">
-
-    {% for i in files %}
-        <div class="file-card">
-            <h3>📄 {{ i.title }}</h3>
-
-            {% if i.file %}
-                <a class="download" href="{{ i.file.url }}" download>
-                    ⬇ Yuklab olish
-                </a>
-            {% endif %}
-        </div>
-    {% empty %}
-        <p class="empty">Hozircha fayllar yo'q!</p>
-    {% endfor %}
-
-    <form action="{% url 'create_file' %}">
-        <button class="btn" type="submit">+ New file</button>
-    </form>
-
+<body class="list">
+<div class="wrap">
+  <h1>📄 Barcha fayl ma'lumotlari</h1>
+  {% for file in files %}
+  <div class="item">
+    <a class="t" href="{% url 'detail_file' file.pk %}">📄 {{ file.title }}</a><br><br>
+    <a class="btn btn-info" href="{% url 'detail_file' file.pk %}">▶ Batafsil</a>
+  </div>
+  {% empty %}
+  <p class="empty">Hozircha fayl mavjud emas!</p>
+  {% endfor %}
+  <div class="actions">
+    <a class="btn" href="{% url 'create_file' %}">+ New Post</a>
+    <a class="btn" href="{% url 'home' %}">← Orqaga</a>
+  </div>
 </div>
-
 </body>
 </html>

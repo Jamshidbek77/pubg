@@ -1,114 +1,156 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Audio</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+{% extends "base.html" %}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #1e1b4b, #4338ca 50%, #7c3aed);
-            color: #fff;
-            padding: 40px 20px;
-        }
+{% block title %}Audio{% endblock %}
 
-        header { text-align: center; margin-bottom: 40px; }
-        header h1 { font-size: 2.2rem; margin-bottom: 8px; }
-        header p { opacity: .75; }
+{% block content %}
 
-        .back {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #fff;
-            text-decoration: none;
-            opacity: .8;
-        }
-        .back:hover { opacity: 1; }
+<style>
+    body {
+        background: linear-gradient(135deg, #090979, #6a0572, #e1306c, #ff4284);
+        background-size: 300% 300%;
+        animation: gradientBG 10s ease infinite;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
 
-        .audio-list {
-            max-width: 700px;
-            margin: 0 auto;
-        }
+    @keyframes gradientBG {
+        0% { background-position: 1% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 1% 50%; }
+    }
 
-        .audio-card {
-            background: rgba(255, 255, 255, .12);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, .2);
-            border-radius: 20px;
-            padding: 22px;
-            margin-bottom: 20px;
-            transition: transform .25s, box-shadow .25s;
-        }
+    h1 {
+        text-align: center;
+        color: #fff176;
+        font-size: 35px;
+        margin: 35px 0;
+        text-shadow: 0 3px 15px #ff006e;
+    }
 
-        .audio-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
-        }
+    .audio-list {
+        max-width: 750px;
+        margin: auto;
+        padding: 20px;
+    }
 
-        .audio-card h2 {
-            font-size: 1.2rem;
-            margin-bottom: 14px;
-        }
+    .audio-card {
+        background: linear-gradient(135deg, #25145e, #7b1fa2, #c2185b);
+        padding: 25px;
+        margin: 22px 0;
+        border: 2px solid #ffdf6c;
+        border-radius: 18px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        transition: 0.3s;
+    }
 
-        audio { width: 100%; }
+    .audio-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px #ff70a6;
+    }
 
-        .empty {
-            text-align: center;
-            opacity: .8;
-            margin: 30px 0;
-        }
+    .audio-card h2 {
+        color: #fff176;
+        margin-bottom: 18px;
+    }
 
-        .btn {
-            display: block;
-            width: fit-content;
-            margin: 30px auto 0;
-            padding: 12px 28px;
-            border: none;
-            border-radius: 50px;
-            background: #fff;
-            color: #4338ca;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background .2s, color .2s;
-        }
+    audio {
+        width: 100%;
+        margin: 10px 0;
+    }
 
-        .btn:hover { background: #fbbf24; color: #1e1b4b; }
-    </style>
-</head>
-<body>
+    .detail-btn {
+        display: inline-block;
+        padding: 11px 22px;
+        margin-top: 12px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
 
-<header>
-    <h1>🎧 Barcha audiolar ro'yxati</h1>
-    <p>Tinglash uchun tanlang</p>
-</header>
+    .detail-btn:hover {
+        background: linear-gradient(135deg, #ff006e, #8338ec);
+        transform: scale(1.05);
+    }
+
+    .main-btn {
+        display: inline-block;
+        padding: 14px 28px;
+        margin: 15px 8px;
+        background: linear-gradient(135deg, #ff006e, #8338ec, #3a86ff);
+        color: white;
+        text-decoration: none;
+        border: 2px solid white;
+        border-radius: 12px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .main-btn:hover {
+        background: linear-gradient(135deg, #06d6a0, #118ab2);
+        transform: translateY(-4px);
+        box-shadow: 0 5px 18px #ffffff;
+    }
+
+    .buttons {
+        text-align: center;
+        margin: 30px;
+    }
+
+    .empty {
+        text-align: center;
+        font-size: 20px;
+        color: #fff176;
+    }
+</style>
+
+<h1>🎵 Barcha audio ma'lumotlari</h1>
 
 <div class="audio-list">
 
     {% for i in audios %}
-        <div class="audio-card">
-            <h2>🎵 {{ i.title }}</h2>
+    <a href="{% url 'detail_audio' i.pk%}">
 
-            {% if i.audio %}
-                <audio controls preload="metadata">
-                    <source src="{{ i.audio.url }}" type="audio/mpeg">
-                </audio>
-            {% else %}
-                <p>Qo'shiq yuklanmagan!</p>
-            {% endif %}
-        </div>
+
+        <h2>🎧 {{ i.title }}</h2>
+
+        {% if i.audio %}
+            <audio controls preload="metadata">
+                <source src="{{ i.audio.url }}" type="audio/mpeg">
+                Brauzeringiz audio formatini qo'llab-quvvatlamaydi.
+            </audio>
+        {% else %}
+            <p>Qo'shiq yuklanmagan!</p>
+        {% endif %}
+
+        <a href="{% url 'detail_audio' i.pk %}" class="detail-btn">
+            👁 Batafsil
+        </a>
+
+
+
+    </a>
     {% empty %}
-        <p class="empty">Hozircha audio mavjud emas.</p>
+
+        <p class="empty">Hozircha audio mavjud emas!</p>
+
     {% endfor %}
 
-    <form action="{% url 'create_audio' %}">
-        <button class="btn" type="submit">+ New post</button>
-    </form>
+    <div class="buttons">
+
+        <a href="{% url 'create_audio' %}" class="main-btn">
+            + New Post
+        </a>
+
+        <a href="{% url 'home' %}" class="main-btn">
+            ← Orqaga
+        </a>
+
+    </div>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

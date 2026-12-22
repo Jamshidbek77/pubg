@@ -1,119 +1,24 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Photo</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #1e1b4b, #4338ca 50%, #7c3aed);
-            color: #fff;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 500px;
-            margin: 40px auto;
-            background: rgba(255, 255, 255, .12);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, .2);
-            border-radius: 20px;
-            padding: 30px;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 1.8rem;
-            margin-bottom: 25px;
-        }
-
-        form p { margin-bottom: 18px; }
-
-        form label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
-
-        form input[type="text"],
-        form input[type="file"],
-        form textarea,
-        form select {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid rgba(255, 255, 255, .3);
-            border-radius: 10px;
-            background: rgba(255, 255, 255, .15);
-            color: #fff;
-            font-size: 1rem;
-        }
-
-        form input:focus,
-        form textarea:focus {
-            outline: none;
-            border-color: #fbbf24;
-        }
-
-        form input[type="file"]::file-selector-button {
-            margin-right: 12px;
-            padding: 6px 14px;
-            border: none;
-            border-radius: 50px;
-            background: #fff;
-            color: #4338ca;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .errorlist {
-            list-style: none;
-            color: #fca5a5;
-            margin-bottom: 6px;
-            font-size: .9rem;
-        }
-
-        .helptext { opacity: .7; font-size: .85rem; }
-
-        button {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 50px;
-            background: #fff;
-            color: #4338ca;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background .2s, color .2s;
-        }
-
-        button:hover { background: #fbbf24; color: #1e1b4b; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yangi rasm</title>
+{% include 'style.html' %}
 </head>
-<body>
-
-<div class="container">
-
-    <h1>🖼️ Yangi rasm yuklash</h1>
-
-    <form method="POST"
-          action="{% url 'create_photo' %}"
-          enctype="multipart/form-data">
-
-        {% csrf_token %}
-
-        {{ form.as_p }}
-
-        <button type="submit">Rasmni saqlash</button>
-
-    </form>
-
+<body class="create">
+<div class="wrap">
+  <h1>🖼️ Yangi rasm qo'shing!</h1>
+  <form class="card" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+      <label>{{ field.label }}:</label>
+      {{ field }}
+      {{ field.errors }}
+    {% endfor %}
+    <button class="btn btn-main" type="submit">Post</button>
+  </form>
+  <div class="actions"><a class="btn" href="{% url 'photo' %}">← Orqaga</a></div>
 </div>
-
 </body>
 </html>

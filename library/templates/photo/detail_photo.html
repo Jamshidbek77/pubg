@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Detail</title>
+{% include 'style.html' %}
+</head>
+<body class="detail">
+<div class="dcard">
+  <h1>🖼️ Photo Detail</h1>
+  <div class="inner">
+    <div class="big">🖼️</div>
+    <h2>{{ photo.title }}</h2>
+    {% if photo.photo %}<img src="{{ photo.photo.url }}" alt="{{ photo.title }}">{% endif %}
+  </div>
+  <div class="actions">
+    <a class="btn btn-gray" href="{% url 'photo' %}">← Orqaga</a>
+    <form method="post" action="{% url 'delete_photo' photo.pk %}" onsubmit="return confirm('Rasmni o\'chirmoqchimisiz?')">
+      {% csrf_token %}
+      <button class="btn btn-red" type="submit">🗑 Delete</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete</title>
+{% include 'style.html' %}
+</head>
+<body class="detail">
+<div class="dcard">
+  <h1>🗑 O'chirish</h1>
+  <div class="inner"><h2>"{{ photo.title }}" o'chirilsinmi?</h2></div>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <a class="btn btn-gray" href="{% url 'detail_photo' photo.pk %}">Bekor qilish</a>
+    <button class="btn btn-red" type="submit">Ha, o'chirish</button>
+  </form>
+</div>
+</body>
+</html>
